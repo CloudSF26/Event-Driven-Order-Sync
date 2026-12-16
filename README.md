@@ -25,10 +25,10 @@ flowchart TD
     B -->|Enterprise customers only| F[Create a high-priority task for the order owner]
 ```
 
-## Try it in Salesforce
+## How to test it in Salesforce
 
 1. Open the draft order with the description **Warehouse demo - Activate me** and find the **Order Event Monitor**.
 2. Change **Shipping City** and save. Look under **Live events** for the update.
 3. Click **Activate**. After a few seconds, click **Refresh** in the monitor to see the inventory status and demo tracking number.
 
-The demo simulates shipping. No package is sent.
+The demo simulates shipping. 
