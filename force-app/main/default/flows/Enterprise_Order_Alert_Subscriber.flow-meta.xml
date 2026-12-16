@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Dispatch</name>
+        <label>Dispatch</label>
+        <locationX>0</locationX>
+        <locationY>150</locationY>
+        <actionName>EnterpriseOrderAlert</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>orderId</name>
+            <value>
+                <elementReference>$Record.Order_Id__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>tier</name>
+            <value>
+                <elementReference>$Record.Priority_Tier__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>action</name>
+            <value>
+                <elementReference>$Record.Action_Type__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>eventKey</name>
+            <value>
+                <elementReference>$Record.Idempotency_Key__c</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <apiVersion>68.0</apiVersion>
+    <interviewLabel>Enterprise_Order_Alert_Subscriber {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Enterprise Order Alert Subscriber</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Dispatch</targetReference>
+        </connector>
+        <object>Order_Fulfillment_Event__e</object>
+        <triggerType>PlatformEvent</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

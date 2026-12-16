@@ -1,0 +1,4 @@
+h3 { font-weight: 700; margin: 1rem 0 .4rem; }
+summary { cursor: pointer; color: #034e73; padding: .5rem 0; }
+details { border-top: 1px solid #e1e6ea; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f3f7fa; padding: .75rem; }

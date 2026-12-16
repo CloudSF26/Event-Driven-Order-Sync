@@ -1,0 +1,7 @@
+{
+  "name": "order-sync-consumer",
+  "private": true,
+  "scripts": { "start": "node index.js", "test": "node --test *.test.js ../mock-erp/server.test.js" },
+  "dependencies": { "@jsforce/jsforce-node": "3.2.0" },
+  "engines": { "node": ">=20" }
+}

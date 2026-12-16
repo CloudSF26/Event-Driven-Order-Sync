@@ -1,0 +1,28 @@
+<template>
+    <lightning-card title="Order event monitor" icon-name="standard:orders">
+        <lightning-button-group class="slds-m-left_medium">
+            <lightning-button label={toggleLabel} onclick={toggle}></lightning-button>
+            <lightning-button label="Clear live" onclick={clear}></lightning-button>
+            <lightning-button label="Refresh" onclick={refresh}></lightning-button>
+        </lightning-button-group>
+        <div class="slds-p-horizontal_medium">
+            <p role="status">{status} · {events.length} live · {logs.length} logged</p>
+            <p class="slds-text-color_error">{error}</p>
+            <lightning-record-view-form record-id={recordId} object-api-name="Order">
+                <lightning-output-field field-name="Fulfillment_Status__c"></lightning-output-field>
+                <lightning-output-field field-name="Inventory_Status__c"></lightning-output-field>
+                <lightning-output-field field-name="Shipping_Carrier__c"></lightning-output-field>
+                <lightning-output-field field-name="Tracking_Number__c"></lightning-output-field>
+                <lightning-output-field field-name="Fulfillment_Error__c"></lightning-output-field>
+            </lightning-record-view-form>
+            <h3>Live events</h3>
+            <template for:each={events} for:item="row">
+                <details key={row.key}><summary>{row.label}</summary><pre>{row.json}</pre></details>
+            </template>
+            <h3>Recent processing</h3>
+            <template for:each={logs} for:item="row">
+                <details key={row.key}><summary>{row.label}</summary><pre>{row.json}</pre></details>
+            </template>
+        </div>
+    </lightning-card>
+</template>

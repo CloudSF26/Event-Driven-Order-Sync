@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableReports>true</enableReports>
+    <label>Integration Event Log</label>
+    <nameField>
+        <displayFormat>INT-{000000}</displayFormat>
+        <label>Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Integration Event Logs</pluralLabel>
+    <sharingModel>Private</sharingModel>
+</CustomObject>

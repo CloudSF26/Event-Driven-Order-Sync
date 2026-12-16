@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Idempotency_Key__c</fullName>
+    <label>Idempotency Key</label>
+    <length>150</length>
+    <type>Text</type>
+</CustomField>
